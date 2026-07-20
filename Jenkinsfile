@@ -52,17 +52,12 @@ pipeline {
                 @echo off
                 echo Starting Spring Boot Application...
 
-                for %%i in (target\\*.jar) do (
-                    if not "%%~ni"=="products-crud-0.0.1-SNAPSHOT.jar.original" (
-                        start "" /B java -jar "%%i" > app.log 2>&1
-                        goto started
-                    )
-                )
+                powershell -Command "Start-Process java -ArgumentList '-jar','target\\products-crud-0.0.1-SNAPSHOT.jar' -WindowStyle Hidden"
 
-                :started
                 timeout /t 10 > nul
 
                 echo Application Started Successfully.
+                exit /b 0
                 '''
             }
         }
