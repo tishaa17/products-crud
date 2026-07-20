@@ -17,7 +17,7 @@ pipeline {
         stage('Checkout Source Code') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/tishaa17/products-crud'
+                    url: 'https://github.com/tishaa17/products-crud.git'
             }
         }
 
