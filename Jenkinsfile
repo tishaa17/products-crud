@@ -52,8 +52,14 @@ pipeline {
                 @echo off
                 echo Starting Spring Boot Application...
 
-                start "SpringBootApp" cmd /c java -jar target\\*.jar
+                for %%i in (target\\*.jar) do (
+                    if not "%%~ni"=="products-crud-0.0.1-SNAPSHOT.jar.original" (
+                        start "" /B java -jar "%%i" > app.log 2>&1
+                        goto started
+                    )
+                )
 
+                :started
                 timeout /t 10 > nul
 
                 echo Application Started Successfully.
