@@ -30,7 +30,12 @@ public class ProductsController {
 	public List<Product> getAllProducts() {
 		return this.productService.getAllProducts();
 	}
-	
+
+	@GetMapping("/{id}")
+	public Product getProductById(@PathVariable int id){
+		return this.productService.getProductById(id);
+	}
+
 	@PostMapping("")
 	public Product insert(@Valid @ModelAttribute Product product) {
 		this.productService.insertProduct(product);
